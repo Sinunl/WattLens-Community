@@ -1,60 +1,46 @@
 # WattLens Community
 
-[English](README.en.md) · [下载源码](https://github.com/Sinunl/WattLens-Community/releases) · [反馈问题](https://github.com/Sinunl/WattLens-Community/issues)
+[![Community CI](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml/badge.svg?branch=main)](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml)
 
-充电头上写着 65 W，真正充进电池的有多少？
+[English](README.en.md) · [读数含义](docs/MEASUREMENTS.md) · [隐私](PRIVACY.md) · [来源与许可](docs/DEPENDENCIES.md) · [参与贡献](CONTRIBUTING.md)
 
-我做 WattLens，最早就是想在 Mac 的菜单栏里看一眼这个数。后来又加了温度、网速和硬盘读写。要是 Mac 突然发烫，点开「应用排行」就能看看哪个 App 在忙。
+**4.0.0 RC1 · 社区版构建 25**，面向 macOS 13 及以上版本。WattLens 在本机读取 Mac 的电源、温度、磁盘、网络和接口状态。打开菜单栏面板即可自选常用读数，在主窗口追溯一次充电、发热或写盘高峰。日常监测无需管理员权限、账号或联网。
 
-## 在菜单栏看充放电
+## 可以看到什么
 
-打开菜单栏里的 WattLens，点左下角的齿轮，把第一项换成「电池净功率」。
+| 场景 | 功能与边界 |
+| --- | --- |
+| 充放电和续航 | 笔记本默认每 2 秒尝试采样。电池正值充电、负值放电。传感器可能更新得更慢。充电器额定值、PD 协商上限、当前输入和整机功耗分别展示。 |
+| 性能和温度 | CPU、内存、应用活动、风扇和可读传感器。台式机保留系统监测，缺少电池或传感器时显示缺测。 |
+| 磁盘和网络 | 物理盘、APFS、可用的 SMART 指标、应用写入与网络速率。手动测速会联网并消耗流量。 |
+| 接口与体检 | 解析 USB-C、PD、外接显示器、线缆标记和供电能力，可做本地复测。厂商名来自社区名录，XID 来自设备自报。两者都不能证明原装或认证。 |
+| 历史和自动化 | 本地历史、报告、CSV、命令行、菜单栏、自定义小组件及四个快捷指令动作。桌面小组件受系统调度限制。 |
 
-看到 `+12.0 W`，电池正在充电。拔掉充电线，数字可能就变成了 `−8.0 W`，这时 Mac 正从电池取电。WattLens 默认每两秒读一次。
+## 从源码构建
 
-插着电也可能看到负数。比如渲染视频时，充电头供的电不够，电池就得补上差额。想看得更清楚，可以把旁边两项设成「外接输入」和「整机功耗」。
-
-## 还能拿它做什么？
-
-- 想比较两条充电线，打开「供电对比」，用同一个充电头分别测一次。
-- 硬盘一直在写，打开「应用写入」看看是哪个进程写了多少。
-- 下午那阵子掉电特别快？点面板右下角的时钟，回看当时的功耗曲线。
-
-菜单栏的三个位置都能自己选。用 Mac mini 的话，可以试试 CPU 温度、内存占用和双行网速。
-
-## 在自己的 Mac 上跑起来
-
-装好 Xcode 和 Python 3，解压[源码包](https://github.com/Sinunl/WattLens-Community/releases)，在项目目录里打开终端，运行下面两行。
+使用已选择完整 Xcode 的 Mac，建议使用当前 Swift 6 工具链、Python 3.10+ 和系统 zsh。使用本机架构构建。部署目标为 13.0，构建用的 Xcode 可以要求更高版本的 macOS。默认构建使用源码树内的依赖，构建脚本不会下载任何包。
 
 ```zsh
+python3 Tools/audit.py
 ./build.command
+python3 Tools/audit.py --app "build/WattLens Community.app"
 open "build/WattLens Community.app"
 ```
 
-编译好的应用就在 `build` 文件夹里。下次直接双击就能打开。
+构建会执行逻辑测试，输出位于 `build/`。普通构建采用本机临时签名，适合自己编译运行。系统快捷指令可能需要带团队标识的签名。请勿将临时签名包当作已公证的发行版分享。遇到系统拦截时请核对来源和签名，保留系统安全设置。
 
-<details>
-<summary>在终端里看数据</summary>
+## 快速验证
 
 ```zsh
 cli="build/WattLens Community.app/Contents/Helpers/wattlens"
-"$cli" --monitor --samples 5
-"$cli" --temperatures
-"$cli" --disks
+"$cli" --compatibility
+"$cli" --monitor-json --samples 5
+"$cli" --disks --json
 "$cli" --help
 ```
 
-</details>
+反馈兼容性时优先使用 `--compatibility` 并在分享前检查内容。其他命令的输出可能包含设备标识。社区版的应用标识、设置和历史独立保存，首次打开会新建记录，不迁移现有数据。详见[验证方法](Tests/ValidationNotes.md)、[发布检查](docs/RELEASING.md)和[安全说明](SECURITY.md)。
 
-<details>
-<summary>系统要求和快捷指令</summary>
+## 许可
 
-应用支持 macOS 13 及以上。编译需要完整的 Xcode 和 Python 3.10 或更高版本。要是「快捷指令」里找不到 WattLens 的操作，可以用带团队标识的开发证书重新签名。
-
-</details>
-
-[读数说明](docs/MEASUREMENTS.md) · [隐私](PRIVACY.md) · [参与贡献](CONTRIBUTING.md) · [安全反馈](SECURITY.md) · [测试](Tests/ValidationNotes.md)
-
-WattLens 由 [Sinunl](https://github.com/Sinunl) 维护，采用 [Apache 2.0](LICENSE) 许可。[项目声明](NOTICE) · [第三方许可](THIRD_PARTY_NOTICES.md) · [数据来源](docs/DEPENDENCIES.md)
-
-[![Community CI](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml/badge.svg?branch=main)](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml)
+WattLens 原创部分采用 [Apache License 2.0](LICENSE)，支持商业使用和再分发。请保留 [NOTICE](NOTICE) 和[第三方声明](THIRD_PARTY_NOTICES.md)，并遵守各组件自己的许可。社区版无需授权码。项目名称、标识及第三方商标不随代码许可授予品牌使用权。
