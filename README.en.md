@@ -1,30 +1,60 @@
 # WattLens Community
 
-[![Community CI](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml/badge.svg?branch=main)](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml)
+[简体中文](README.md) · [Download source](https://github.com/Sinunl/WattLens-Community/releases) · [Report an issue](https://github.com/Sinunl/WattLens-Community/issues)
 
-[简体中文](README.md) · [Licenses](THIRD_PARTY_NOTICES.md) · [Dependency review](docs/DEPENDENCIES.md) · [Contributing](CONTRIBUTING.md)
+The charger says 65 W. How much of that actually reaches the battery?
 
-WattLens is a local Mac monitor for macOS 13 and later. The current source release is 4.0.0 RC1, build 25. The default app requires no account, internet connection or administrator rights for monitoring. It uses its own preferences and history directory.
+I built WattLens because I wanted to see that number in my Mac’s menu bar. Along the way I added temperatures, network speeds and disk activity. When the Mac starts running hot, I can open **Apps** to see what’s keeping it busy.
 
-- Read battery charge and discharge, DC input, system load and USB-C negotiation. A positive battery value means charging. The default sampling target is two seconds. Hardware can refresh more slowly.
-- Explore thermal sensors, fan speed, memory, network traffic, disk space, SMART data and per-process activity. Availability varies by Mac. Desktop Macs do not require a battery.
-- Use the menu bar, desktop widgets, local history, charging tests, CSV, four Shortcuts actions and a command-line interface.
-- Treat VID names and XIDs as identification hints. These readings cannot prove authenticity, certification or actual wall power.
+## Put battery power in the menu bar
 
-## Local build
+Open the WattLens panel, click the gear in the bottom left and choose **Net battery** for the first slot.
 
-Select a recent full Xcode with a Swift 6 toolchain. Install Python 3.10 or later. Build on macOS using zsh. Tools use the host architecture. The default build uses bundled sources and local signing.
+A reading of `+12.0 W` means the battery is charging. Unplug the cable and you might see `−8.0 W` as the Mac draws power from the battery. WattLens takes a reading every two seconds by default.
+
+You can see a negative number even while plugged in. If your Mac needs more power than the charger can supply, the battery makes up the difference. Put **AC input** and **System draw** in the other two slots to see it happen.
+
+## A few things to try
+
+- Swapping cables? Open **Tests** and run a charging test with each cable, keeping the charger the same.
+- If your SSD is busy, open **App writes** to see how much each process has written.
+- To look back at a sudden drop in battery level, click the clock in the bottom right of the panel and find that stretch of time.
+
+On a Mac mini, try filling the three slots with CPU temperature, memory usage and network speeds.
+
+## Run it on your Mac
+
+Install Xcode and Python 3, unpack the [source archive](https://github.com/Sinunl/WattLens-Community/releases) and run these commands in the project directory.
 
 ```zsh
-python3 Tools/audit.py
 ./build.command
-python3 Tools/audit.py --app "build/WattLens Community.app"
-cli="build/WattLens Community.app/Contents/Helpers/wattlens"
-"$cli" --compatibility
-"$cli" --monitor-json --samples 5
 open "build/WattLens Community.app"
 ```
 
-Ad hoc builds are for local testing. System Shortcuts registration may require team signing. Keep Gatekeeper enabled. See [verification](Tests/ValidationNotes.md), [privacy](PRIVACY.md), [security](SECURITY.md) and [release checks](docs/RELEASING.md).
+Next time, open the app in the `build` folder.
 
-Original work is distributed under [Apache 2.0](LICENSE). Preserve the [NOTICE](NOTICE) and [third-party terms](THIRD_PARTY_NOTICES.md). No activation is required.
+<details>
+<summary>Readings in Terminal</summary>
+
+```zsh
+cli="build/WattLens Community.app/Contents/Helpers/wattlens"
+"$cli" --monitor --samples 5
+"$cli" --temperatures
+"$cli" --disks
+"$cli" --help
+```
+
+</details>
+
+<details>
+<summary>System requirements and Shortcuts</summary>
+
+WattLens runs on macOS 13 or later. Building it takes a full Xcode installation and Python 3.10 or later. If the actions don’t appear in Shortcuts, try signing the app with a development certificate that includes your team ID.
+
+</details>
+
+[Measurements](docs/MEASUREMENTS.md) · [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Tests](Tests/ValidationNotes.md)
+
+Maintained by [Sinunl](https://github.com/Sinunl). Licensed under [Apache 2.0](LICENSE). [Notice](NOTICE) · [Third-party licenses](THIRD_PARTY_NOTICES.md) · [Data sources](docs/DEPENDENCIES.md)
+
+[![Community CI](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml/badge.svg?branch=main)](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml)
