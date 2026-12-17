@@ -1,0 +1,11 @@
+WattLens Community
+Copyright 2026 WattLens contributors
+
+Original WattLens work is licensed under Apache License 2.0.
+WhatCable portions copyright (c) 2026 Darryl Morley, MIT.
+edid-decode portions copyright Red Hat, Inc. and Cisco Systems, Inc.
+and/or its affiliates, MIT.
+Vendor names from The USB ID Repository, BSD-3-Clause.
+Optional builds include Sparkle and components under their own terms.
+See THIRD_PARTY_NOTICES.md, LICENSES/ and Vendor/ for full terms.
+No endorsement or certification by any of these parties is implied.

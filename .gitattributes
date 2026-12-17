@@ -1,0 +1,9 @@
+* text=auto eol=lf
+Vendor/** -text linguist-vendored
+Vendor/WhatCableCore/Display/EDIDTimingTables.generated.swift linguist-generated
+Vendor/WhatCableCore/Resources/community-vendors.tsv linguist-generated
+LICENSE -text
+LICENSES/** -text
+NOTICE -text
+THIRD_PARTY_NOTICES.md -text
+docs/*.json linguist-generated

@@ -1,0 +1,171 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "wattlens",
+      "name": "WattLens Community",
+      "version": "4.0.0",
+      "licenses": [
+        {
+          "expression": "Apache-2.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "wattlens:build",
+          "value": "25"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "wc",
+      "name": "WhatCableCore + WhatCableDarwinBackend (adapted)",
+      "version": "1.5.1",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/darrylmorley/whatcable/tree/18d6ad0c828c102524ccba4db4e38d772f1df811/Sources"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "library",
+      "bom-ref": "ed-port",
+      "name": "edid-decode (ported routines)",
+      "version": "f341ed8e3742118a86619e5f499017db2de30d94",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://git.linuxtv.org/v4l-utils.git"
+        }
+      ],
+      "scope": "required"
+    },
+    {
+      "type": "data",
+      "bom-ref": "ed-table",
+      "name": "edid-decode (DMT and VIC Swift output)",
+      "version": "95ad25f6a77a0a6650f5f657ac2c5046efcd04a0",
+      "licenses": [
+        {
+          "expression": "MIT"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/gjasny/v4l-utils/tree/95ad25f6a77a0a6650f5f657ac2c5046efcd04a0/utils/edid-decode"
+        }
+      ],
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0bba368a5f0a086aa51869369316ce7f770c3a4f3c998bc5bbaa75b01726a2eb"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "vid",
+      "name": "The USB ID Repository (vendor-only TSV)",
+      "version": "2026.11.25",
+      "licenses": [
+        {
+          "expression": "BSD-3-Clause"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://usb-ids.gowdy.us/"
+        }
+      ],
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18d7048c90ec5c61d9c2a6bd6cbaffe390a897387c8ec53a73da39bb2d33b1e6"
+        }
+      ]
+    },
+    {
+      "type": "framework",
+      "bom-ref": "sparkle",
+      "name": "Sparkle",
+      "version": "2.11.0",
+      "licenses": [
+        {
+          "expression": "MIT AND BSD-2-Clause AND Zlib"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/sparkle-project/Sparkle/tree/2.11.0"
+        },
+        {
+          "type": "distribution",
+          "url": "https://github.com/sparkle-project/Sparkle/releases/download/2.11.0/Sparkle-for-Swift-Package-Manager.zip",
+          "hashes": [
+            {
+              "alg": "SHA-256",
+              "content": "f5328479d1cc4474e22ee872b4bba05f1db736490aedf9edfa50cf07f98a6c15"
+            }
+          ]
+        }
+      ],
+      "scope": "optional"
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "wattlens",
+      "dependsOn": [
+        "wc",
+        "sparkle"
+      ]
+    },
+    {
+      "ref": "wc",
+      "dependsOn": [
+        "ed-port",
+        "ed-table",
+        "vid"
+      ]
+    },
+    {
+      "ref": "ed-port",
+      "dependsOn": []
+    },
+    {
+      "ref": "ed-table",
+      "dependsOn": []
+    },
+    {
+      "ref": "vid",
+      "dependsOn": []
+    },
+    {
+      "ref": "sparkle",
+      "dependsOn": []
+    }
+  ]
+}

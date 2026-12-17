@@ -1,0 +1,4 @@
+"用 ${applicationName} 看供电状态" = "Check power in ${applicationName}";
+"用 ${applicationName} 查整机功耗" = "Check system draw in ${applicationName}";
+"用 ${applicationName} 查电池净功率" = "Check net battery power in ${applicationName}";
+"用 ${applicationName} 查电池温度" = "Check battery temperature in ${applicationName}";

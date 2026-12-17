@@ -1,0 +1,671 @@
+{
+  "commit": "18d6ad0c828c102524ccba4db4e38d772f1df811",
+  "omitted": [
+    "WhatCableCore/Cable/CableReport.swift",
+    "WhatCableCore/Database/EmarkerSilicon.swift",
+    "WhatCableCore/Diagnostic/DiagnosticFixtures.swift",
+    "WhatCableCore/Output/JSONFormatter.swift",
+    "WhatCableCore/Resources/usbif-vendors.tsv",
+    "WhatCableCore/Resources/whatcable.db"
+  ],
+  "files": {
+    "Vendor/LICENSE": {
+      "source": "upstream",
+      "sha256": "b884d16d71acb111a1d090bbf61e0df75b0b76e01382e1d73012af7bc1b312d3"
+    },
+    "Vendor/THIRD_PARTY_NOTICES.md": {
+      "source": "upstream",
+      "sha256": "f3c4160b5eb4828d5adbfc9421d7337d1f64cbfad890a371d2c9761e44bb8875"
+    },
+    "Vendor/WhatCableCore/Cable/CableClassification.swift": {
+      "source": "upstream",
+      "sha256": "e38d594fc5f5678959b122a2b4066c838c37a5d01e175c9fe657b2c3c470a183"
+    },
+    "Vendor/WhatCableCore/Cable/CableTrust.swift": {
+      "source": "upstream",
+      "sha256": "34f0ca5659ace76befe659b3f4b7a73a14db5379739e95984ace3bab2e447949"
+    },
+    "Vendor/WhatCableCore/Cable/CableTrustReport.swift": {
+      "source": "adapted",
+      "sha256": "98bcac28974e4ea6de55c11b11f8bccefbcf60aac4e7263e226ff8561a4abbce",
+      "originalSha256": "21ad01fceae26a424d2664f009c7d11f4d67ab791d0b9452f993a03fb8efe9bc"
+    },
+    "Vendor/WhatCableCore/Cable/SessionMonitor.swift": {
+      "source": "upstream",
+      "sha256": "49786a414354965b3864bf8cbf712e866260c61428bb884132adee30f733459f"
+    },
+    "Vendor/WhatCableCore/Database/CableDB.swift": {
+      "source": "adapted",
+      "sha256": "f610015b0ebc968146f93efa433a72fa58b3a0af46400a44089d5a77eb634aad",
+      "originalSha256": "27bdc2932a2d0eeec5bb4faf98158a3cf069053eed29f9e1537b36bd8c84fd63"
+    },
+    "Vendor/WhatCableCore/Database/VendorDB.swift": {
+      "source": "adapted",
+      "sha256": "1270989073599dea9e6a6f5185db6e652cbc1ce0fcdf7da28ac8d456f5af7e04",
+      "originalSha256": "4f7d37a8c881c9e7f7f47026090853bd76f602c918809b03a4c69f4684126676"
+    },
+    "Vendor/WhatCableCore/Devices/BuiltInPortGrouping.swift": {
+      "source": "upstream",
+      "sha256": "e21e831f2a35bdd0d7a8c1110601572d49eae05001aa77199dc14da0394e479e"
+    },
+    "Vendor/WhatCableCore/Devices/ChainDeviceAttribution.swift": {
+      "source": "upstream",
+      "sha256": "15dd54c1677ad296d7636d415711674e8b6caeb6a081d3a19c24e4118709e843"
+    },
+    "Vendor/WhatCableCore/Devices/ConnectedDeviceTree.swift": {
+      "source": "upstream",
+      "sha256": "6ea5900ea4050dfb10aa8d0f5579209fd0b1073ab0bef91aeb995d3e5de6dbd6"
+    },
+    "Vendor/WhatCableCore/Devices/TunnelledDeviceGrouping.swift": {
+      "source": "upstream",
+      "sha256": "66e245c0b55e5540d8ee02949f812b350810b2569d5bdc0bf09fc50bae9b4a73"
+    },
+    "Vendor/WhatCableCore/Diagnostic/DiagnosticContract.swift": {
+      "source": "upstream",
+      "sha256": "935f305301e38e382b82fba595dbe5e9fcb78a48f3658cba7c55703d86b1e124"
+    },
+    "Vendor/WhatCableCore/Diagnostic/DiagnosticPresentation.swift": {
+      "source": "upstream",
+      "sha256": "e04b43b1630a6fbebd55d4273ccc6f2cc8599db6e1152e317736d201d02d9d13"
+    },
+    "Vendor/WhatCableCore/Display/DisplayCurrentMode.swift": {
+      "source": "upstream",
+      "sha256": "fec5707006a13683c83a355a2db6b99f2189e7604159cde440dea96c857f4015"
+    },
+    "Vendor/WhatCableCore/Display/DisplayDiagnostic.swift": {
+      "source": "upstream",
+      "sha256": "24c4d169b0b79050cbdde38695f3df2b1c801423e1af945de8b41ba020de237e"
+    },
+    "Vendor/WhatCableCore/Display/DisplayPixelEncoding.swift": {
+      "source": "upstream",
+      "sha256": "681505bb5044d36f6f3a1706edcc1a1fad1f8b1e465d89ab9b2dbd01390cdf49"
+    },
+    "Vendor/WhatCableCore/Display/DisplayPortLaneConfig.swift": {
+      "source": "upstream",
+      "sha256": "f2797faa04fbf036080968ad8b750d8d465e66b42bb7020be5171e533eb649cf"
+    },
+    "Vendor/WhatCableCore/Display/DisplayTimingStatement.swift": {
+      "source": "upstream",
+      "sha256": "493c2364cb959a1279aa9dcfbf63752e04f2e6ab8c97d59576294a659e51acaa"
+    },
+    "Vendor/WhatCableCore/Display/EDIDBaseBlockParser.swift": {
+      "source": "upstream",
+      "sha256": "63565a3742aabfec4677fea44dd766a301f189c7ba1975d21455c18db36f7992"
+    },
+    "Vendor/WhatCableCore/Display/EDIDBlockWalker.swift": {
+      "source": "upstream",
+      "sha256": "0c9a1de39a4d709e6644098277ab7a3bf3183b34480dfed2776c5239e4e557af"
+    },
+    "Vendor/WhatCableCore/Display/EDIDCTAParser.swift": {
+      "source": "upstream",
+      "sha256": "f542f2716d11c2052fa784c54131173700e3a8a0c7542e565e8513ef96e49bf0"
+    },
+    "Vendor/WhatCableCore/Display/EDIDDisplayIDParser.swift": {
+      "source": "upstream",
+      "sha256": "ea1cc829a697036997feab4c2cd7b35d1f3fccc5a911dcb600410bc51edc7f67"
+    },
+    "Vendor/WhatCableCore/Display/EDIDDisplayIDTimingDecoders.swift": {
+      "source": "upstream",
+      "sha256": "b041bcfef6aa7b0cb38d18be5b9cf9d991acce8fe43c8d697016f1afb5550a8c"
+    },
+    "Vendor/WhatCableCore/Display/EDIDEstablishedTimings.swift": {
+      "source": "upstream",
+      "sha256": "5ecbcb5c64cddd1cc28ad4601402251d481f16f4b2f6da93d7922ed8a016b790"
+    },
+    "Vendor/WhatCableCore/Display/EDIDInfo.swift": {
+      "source": "upstream",
+      "sha256": "88d30c41cd29b4a38051707137013e88e36c5cff8994ca3747fae0d6deb80af8"
+    },
+    "Vendor/WhatCableCore/Display/EDIDMode.swift": {
+      "source": "upstream",
+      "sha256": "673e094713cf6eabfcacf17de295003252ce1c9330a8d7543f6a183078b673ce"
+    },
+    "Vendor/WhatCableCore/Display/EDIDTimingFormulas.swift": {
+      "source": "upstream",
+      "sha256": "1ebccf2fd86f499e90c8474de7a6917b5152018a03dca0c144442f72af779e1e"
+    },
+    "Vendor/WhatCableCore/Display/EDIDTimingTables+Lookup.swift": {
+      "source": "upstream",
+      "sha256": "07d7c7c768ee31bfc8adeaf1ea66a1606d842cfa63035a9e1a0a51b8387edbc0"
+    },
+    "Vendor/WhatCableCore/Display/EDIDTimingTables.generated.swift": {
+      "source": "edid-decode / MIT",
+      "sha256": "0bba368a5f0a086aa51869369316ce7f770c3a4f3c998bc5bbaa75b01726a2eb",
+      "originalSha256": "4eddf8a6280a74be4c6b104c2c1530a75a7d19164b1e47b815038b56e3374156"
+    },
+    "Vendor/WhatCableCore/Display/EDIDVTBParser.swift": {
+      "source": "upstream",
+      "sha256": "aed71c0b16a9fe28cffc5d450d8ccf9b56dfc65458aea7c7b42c1e3208e25d16"
+    },
+    "Vendor/WhatCableCore/Display/IOPortTransportStateDisplayPort.swift": {
+      "source": "upstream",
+      "sha256": "7ebf293895aee8b02dfe492430e32a057e6dea43d9f7567ca049fddcd1114df0"
+    },
+    "Vendor/WhatCableCore/Output/ANSI.swift": {
+      "source": "upstream",
+      "sha256": "629c20c84986eaeee0eb49111731883f4634dc09d5e5d82e29f5e2be29e47b69"
+    },
+    "Vendor/WhatCableCore/Output/BulletGroup.swift": {
+      "source": "upstream",
+      "sha256": "b94d9426b326ccb7b869a9059f06683a3e8be09356d482c464f0ee93a7511534"
+    },
+    "Vendor/WhatCableCore/Output/PortSummary.swift": {
+      "source": "adapted",
+      "sha256": "864f1b5275ccc7f62bb86faf896d6b9bf2e0fdfdf04f83fe5bf7476c74bafd27",
+      "originalSha256": "1c0f1ca56c09d2f13787f609f191b6ff4323d825014cbec43c21b1e9ef56a1ea"
+    },
+    "Vendor/WhatCableCore/Output/TerminalFieldEncoder.swift": {
+      "source": "upstream",
+      "sha256": "67feabc88c639299667ad8c828c6d284bd01319bd77ff7476c90a50fae4d0f37"
+    },
+    "Vendor/WhatCableCore/Output/TextFormatter.swift": {
+      "source": "upstream",
+      "sha256": "c24e8e8d9879f02d194290a5b323414bc41d6033511c4e217bf3e814b481f05d"
+    },
+    "Vendor/WhatCableCore/PD/AppleAccessoryIdentity.swift": {
+      "source": "upstream",
+      "sha256": "c0aa797aa57127093a434f663557961e303890062e029f87a8f1b103e1c27d65"
+    },
+    "Vendor/WhatCableCore/PD/USBPDSOP.swift": {
+      "source": "upstream",
+      "sha256": "601175001e88aad0723c4336e317335607bef12f16764d62eba6847079802c6d"
+    },
+    "Vendor/WhatCableCore/PD/USBPDVDO.swift": {
+      "source": "adapted",
+      "sha256": "467b364c621881b0eb012c1e31fd5b23a2a4ecc375f8ac1c00b4e4f2d3a30251",
+      "originalSha256": "b6c5dd81cd12896709a71734a8d948c7ff22512e08ad8ed523cc85e24e3e7e2d"
+    },
+    "Vendor/WhatCableCore/Port/AppleHPMInterface.swift": {
+      "source": "upstream",
+      "sha256": "ed227a74ef46588ea2b3ef7a2dc905e9e7c7d9b9517f1872892bebef625d294c"
+    },
+    "Vendor/WhatCableCore/Port/AppleTypeCPhy.swift": {
+      "source": "upstream",
+      "sha256": "8dc5343cd59f48ff04409a6fa09f0629b990093e378802a192bc32886c3091d1"
+    },
+    "Vendor/WhatCableCore/Port/BuiltInDisplayPort.swift": {
+      "source": "upstream",
+      "sha256": "2bf0aef0c30d21830424721b443954a2198241e9d701c3a549d133b39557c226"
+    },
+    "Vendor/WhatCableCore/Port/ConnectionDiagnostic.swift": {
+      "source": "upstream",
+      "sha256": "bd2dfa43add64994a86a08e3fe9f2d314933f3b87410d7168d31a1fb1a4b25b9"
+    },
+    "Vendor/WhatCableCore/Port/LinkSpeed.swift": {
+      "source": "upstream",
+      "sha256": "4786b5c41ddd59361f18297b5dc99ea2866779dab9fa7171bbd76f73f144de20"
+    },
+    "Vendor/WhatCableCore/Port/LiquidDetectionStatus.swift": {
+      "source": "upstream",
+      "sha256": "1262aab13a5a4602f679d90ac0a75ea3d85e7e5f3ff6ba6ff846eee272edc1fc"
+    },
+    "Vendor/WhatCableCore/Port/PortDiagnostics.swift": {
+      "source": "upstream",
+      "sha256": "c0ba42490f2e010299f9d6f5450fa15981e289927fdeb765cf1a75bc681a1bdb"
+    },
+    "Vendor/WhatCableCore/Port/PortIdentity.swift": {
+      "source": "upstream",
+      "sha256": "190a48ad42f6c491350ee28cc6cb23f52de9f95338372c8cfb78a3eff157fc85"
+    },
+    "Vendor/WhatCableCore/Port/PortLiveness.swift": {
+      "source": "upstream",
+      "sha256": "596c5ea7fa695473a21b26dad3a4855c0c2183c232961b6d2982c361c728dbc6"
+    },
+    "Vendor/WhatCableCore/Port/PortVisibilityTracker.swift": {
+      "source": "upstream",
+      "sha256": "5e7e109a7587a9054113fee566e9cc5b1362425e01414972ffcd31024e745d14"
+    },
+    "Vendor/WhatCableCore/Port/USBCPinMap.swift": {
+      "source": "upstream",
+      "sha256": "8fbac8c633afddbe2a5c51b155a13737d99b1e2200bb04d5afa328ba4751f170"
+    },
+    "Vendor/WhatCableCore/Power/AppleSmartBattery.swift": {
+      "source": "upstream",
+      "sha256": "334186d2c9f04502b7cb2b05e3f193bdfe779d361ea5724918f17d219d5d5f5b"
+    },
+    "Vendor/WhatCableCore/Power/BatteryChargeState.swift": {
+      "source": "upstream",
+      "sha256": "f2829e806bd153d07341fb4f1c1cbbdd5b9c6d3407211cf670d97330010cad18"
+    },
+    "Vendor/WhatCableCore/Power/ChargerCableHint.swift": {
+      "source": "upstream",
+      "sha256": "85cd1711e7339793cabe4d59c27fb4a93b49ddc84029460d6cf0144009292e30"
+    },
+    "Vendor/WhatCableCore/Power/ChargerHeldOffHold.swift": {
+      "source": "upstream",
+      "sha256": "3f01c511d2405294bfef7cdf3d4ddb0900fb244fa40a7f3129654e5c8d724530"
+    },
+    "Vendor/WhatCableCore/Power/ChargerWattageSource.swift": {
+      "source": "upstream",
+      "sha256": "348d4186020e8c65657fc3caf6d6015abdca6563290f3e0d82a0e836c94d61ea"
+    },
+    "Vendor/WhatCableCore/Power/ChargingDiagnostic.swift": {
+      "source": "upstream",
+      "sha256": "f3c1cdc301096d9cc4c4849c4f0acb04c337972fe73c984dca267cf5d4fd1ed1"
+    },
+    "Vendor/WhatCableCore/Power/ChargingInputResolver.swift": {
+      "source": "upstream",
+      "sha256": "a1bb678091a8f1344a448f64f6f856126188da8bb187a385a9ecb57ef58cdcf4"
+    },
+    "Vendor/WhatCableCore/Power/FederatedIdentity.swift": {
+      "source": "upstream",
+      "sha256": "c8c50a352adea39dd4148570c1e3e2ad2ff7664f055eeefc874f2a48ca85e8d7"
+    },
+    "Vendor/WhatCableCore/Power/PortPowerMerge.swift": {
+      "source": "upstream",
+      "sha256": "1a25837c26c5228e42b9e7bb0bf2b46c851e722f87e9e4b7c1a3ea2134b3eb25"
+    },
+    "Vendor/WhatCableCore/Power/PortPowerPrecedence.swift": {
+      "source": "upstream",
+      "sha256": "8280209250c1af6604b6e094debe135531ec0fe6c237c7d5b146e90c82eba59f"
+    },
+    "Vendor/WhatCableCore/Power/PowerControllerPortJoin.swift": {
+      "source": "upstream",
+      "sha256": "64c0fc55d42798e5ff0ae6fdecc6fec0d7e1d84e81a3e596034481ab01cacee8"
+    },
+    "Vendor/WhatCableCore/Power/PowerSource.swift": {
+      "source": "upstream",
+      "sha256": "682ebc0ca85bc2d1b8019ca026b685f81aa259cadb3524cb2cebb4d7159d2c4f"
+    },
+    "Vendor/WhatCableCore/Power/PowerSourceSynthesis.swift": {
+      "source": "upstream",
+      "sha256": "212f44818253b07d1a53f8c511a823cf26c7d22958fcbe08aab139524eaae95b"
+    },
+    "Vendor/WhatCableCore/Power/PowerTelemetry.swift": {
+      "source": "upstream",
+      "sha256": "723f2a1b865c1ca14841f52a0074832f5b4d7ce89c422f78585593f8a8cf007c"
+    },
+    "Vendor/WhatCableCore/Power/SMCContractSynthesis.swift": {
+      "source": "upstream",
+      "sha256": "79135fa2884b314688d2e4ea27fcb6f7348f52010601440d806d3b26a6811c8c"
+    },
+    "Vendor/WhatCableCore/Power/SMCPortPowerChannel.swift": {
+      "source": "upstream",
+      "sha256": "1b8e506811c7049ac9cee41d43a163f5baf7284e62cbf697f3515a5addfd9e2f"
+    },
+    "Vendor/WhatCableCore/Resources/community-vendors.tsv": {
+      "source": "usb.ids / BSD-3-Clause",
+      "sha256": "18d7048c90ec5c61d9c2a6bd6cbaffe390a897387c8ec53a73da39bb2d33b1e6"
+    },
+    "Vendor/WhatCableCore/Resources/de.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "172b8b0a47b65b62f3375197b5555f26d64eb55487c471916dbde433ebebf63a"
+    },
+    "Vendor/WhatCableCore/Resources/de.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "3fa226ae18f75335511a2b50bbb1fa52206548972dd69ece844e8f8c009887b5"
+    },
+    "Vendor/WhatCableCore/Resources/en.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "98fafed4340c5fbf8bc761e654a8c15d7b07b9e7817743f223a6eb088d732722"
+    },
+    "Vendor/WhatCableCore/Resources/en.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "e65221602b1c1ab8d89b158d92dc97027c1cd3f14183fc9442e9ff8166366a59"
+    },
+    "Vendor/WhatCableCore/Resources/es.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "683bf88aa45211850e0d5aef497a2e8d5cd86b8c8600212e7ba7d999301d27fd"
+    },
+    "Vendor/WhatCableCore/Resources/es.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "b8b163f92a55da342f5e78747fc1cc6fd15fe125af0dc42fed2f90983d2bdfc8"
+    },
+    "Vendor/WhatCableCore/Resources/fa.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "2d358fd806741b84c54c6bd41f9c186aafb9129eb4fa8e3902918d8d26dfb69c"
+    },
+    "Vendor/WhatCableCore/Resources/fa.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "e2e2a20566e208293311601462ae60f73ab3dd5297829859d2533caf4b8fd052"
+    },
+    "Vendor/WhatCableCore/Resources/fr.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "cf8a67c2913fa098053ebc392593eb924c6d24d06c59ac879e98843bce449ac1"
+    },
+    "Vendor/WhatCableCore/Resources/fr.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "dd8b14a360948dd415b31fedaf9a7e87931883896e5461c064e4189315d28326"
+    },
+    "Vendor/WhatCableCore/Resources/hi.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "3b0e7e6c75b67739c6a04c31f1de0f2ece3926d8e6f69d32a4dc25fe9be4e837"
+    },
+    "Vendor/WhatCableCore/Resources/hi.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "53dd25edafedcd77b98ad1145d80b26e4628d1199e4f9644bdbf722a47b33f1e"
+    },
+    "Vendor/WhatCableCore/Resources/hy.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "264026e21e63f901ac0f3b64bf2c6cea590aadf09f0ecd8906433ecf420234ba"
+    },
+    "Vendor/WhatCableCore/Resources/hy.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "cd24cbfa844349444ba1ef5d90464c9c2452725657ffe4eb86bcc35a9fe5c89b"
+    },
+    "Vendor/WhatCableCore/Resources/it.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "984ce1da9f354d518dc8bcc1fb6f073b0b4ec387dd8bc20f453518945005e640"
+    },
+    "Vendor/WhatCableCore/Resources/it.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "147c4de61e67af726d34b47e27fc837432f7b827d93dd4c0bd4d9e98353563d9"
+    },
+    "Vendor/WhatCableCore/Resources/ja.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "bb91fc00239379f28f38891e211b4e36c16f4d4c9da7950e42d6a4b4eeaf7264"
+    },
+    "Vendor/WhatCableCore/Resources/ja.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "0028fec964257b13786c8b9c81ed6b970d2ebf17463d15651d019190c210648f"
+    },
+    "Vendor/WhatCableCore/Resources/ko.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "21c0c1905647b6c264d5dbedfa0717c17ae39f83f47a6b54e74b3d85ca1bb85b"
+    },
+    "Vendor/WhatCableCore/Resources/ko.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "2ffb09ed42849812400d18b47f8f4b0838557ad10765648ca665a15af9348385"
+    },
+    "Vendor/WhatCableCore/Resources/lv.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "0cd9266af3b9c8ce738bd234919d9465361c694e2138ffc82fbbbfe5402dde9c"
+    },
+    "Vendor/WhatCableCore/Resources/lv.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "23dd7d4f59540c360749ff5ef0d37211d6b33752f8e5c52cc01e981475f445fc"
+    },
+    "Vendor/WhatCableCore/Resources/nb.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "8dc4016f03f5b976d9a05e6e787a84d28459732b715eb2fc4616e8530899ecf2"
+    },
+    "Vendor/WhatCableCore/Resources/nb.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "badf0091b8d9748c54c409aaf8a3ccf5c764f3a92df89c70208e45f60d7a52db"
+    },
+    "Vendor/WhatCableCore/Resources/nl.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "303d4d0a57d618698c780874956dba1fdb3b6179f35a4d22dd36ae3ce4a1fd08"
+    },
+    "Vendor/WhatCableCore/Resources/nl.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "fe071d8797bc06c57447921e3b12352277ae49f55a875c03e430c63925859195"
+    },
+    "Vendor/WhatCableCore/Resources/pl.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "a5d392e52a2cb9c60fcd4449230bda8355a33755992130eab7bf58c5a5cbe59a"
+    },
+    "Vendor/WhatCableCore/Resources/pl.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "9e339c8e457c3f52f04b0b65eb8f5c49932a2f2e3997d52b005e8c600d433da8"
+    },
+    "Vendor/WhatCableCore/Resources/pt-BR.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "240bc14a4a27c2368ed51bd178d3d4a781b1381d285a969cd261419d7a62bdcc"
+    },
+    "Vendor/WhatCableCore/Resources/pt-BR.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "57c7d4571370995be307bd400d54cc5c1188ede0787376483a1e9e05bbb48375"
+    },
+    "Vendor/WhatCableCore/Resources/ru.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "c745099846775c3e97807942972eedc3b15fedc0074be906934c0170b36affae"
+    },
+    "Vendor/WhatCableCore/Resources/ru.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "5161d0d0baadff8e4a7d6a02efd2de5f9b07d398b52d68fa38841a8ff93de704"
+    },
+    "Vendor/WhatCableCore/Resources/tr.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "542803c09dc643278b36f2922bed27d0b14854ad6e430fbae652b99c3f410a5e"
+    },
+    "Vendor/WhatCableCore/Resources/tr.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "98e8ead37503017f948aab3c3a9bb82e8784481ad98b9056b882756b3fe65222"
+    },
+    "Vendor/WhatCableCore/Resources/uk.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "89d37cc1bc79c598e69ac2d1dab11bb090509e9e5b79b6edaaed52a51bbd999e"
+    },
+    "Vendor/WhatCableCore/Resources/uk.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "e6acb80a077f833723f1915dcb40b98e1ce395631b74ee4456689cd6910e439b"
+    },
+    "Vendor/WhatCableCore/Resources/zh-Hans.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "20e72a93770e18de598063e8651d7a91a5a2899884f5aba8a12f93fc3c08fbb5"
+    },
+    "Vendor/WhatCableCore/Resources/zh-Hans.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "d10d170713545d44e476bfa13ba58eadbab0e4111a83f5e75a66bf78c30b2b63"
+    },
+    "Vendor/WhatCableCore/Resources/zh-Hant.lproj/Localizable.strings": {
+      "source": "upstream",
+      "sha256": "0e936bace5d37393081690152ba6b298e75d247694b3e05f09ff5a1490078692"
+    },
+    "Vendor/WhatCableCore/Resources/zh-Hant.lproj/Localizable.stringsdict": {
+      "source": "upstream",
+      "sha256": "e208281089a7149de30113876451810ed1a4949b0ae96dfc5b2218c26580adba"
+    },
+    "Vendor/WhatCableCore/Snapshot/CableSnapshot.swift": {
+      "source": "upstream",
+      "sha256": "6bc36a217bb0eee4e3b457a4b5a9972768c72932f6549487ea15950f116f2b0c"
+    },
+    "Vendor/WhatCableCore/Snapshot/CableSnapshotContext.swift": {
+      "source": "upstream",
+      "sha256": "6b61e02bf2ecad10eb6c7078e24df23dc3639f1f567e714854775bccf3f2fc90"
+    },
+    "Vendor/WhatCableCore/Snapshot/WidgetLanguage.swift": {
+      "source": "upstream",
+      "sha256": "9ef3b3ea88fb9332bc8c68be3cbf0bbb1c23d582e4dccffb33ad055bc851b8d6"
+    },
+    "Vendor/WhatCableCore/Snapshot/WidgetSnapshot.swift": {
+      "source": "upstream",
+      "sha256": "95ea02bd0a0f402b5f226da92e9e78178dd715d465c04a2440c4e8f62a7c351a"
+    },
+    "Vendor/WhatCableCore/Snapshot/WidgetSnapshotPresentation.swift": {
+      "source": "upstream",
+      "sha256": "2f252d8f5cf5451e9cd4a29b3c72f1b77c28e25b197329a163b9ced2fdfbd51e"
+    },
+    "Vendor/WhatCableCore/Support/AppInfo.swift": {
+      "source": "upstream",
+      "sha256": "9c8bd7031e5f9fbf6c90ca202690284a09d70146a804012ac3301db669fd2f32"
+    },
+    "Vendor/WhatCableCore/Support/LocalizedBundle.swift": {
+      "source": "upstream",
+      "sha256": "a87682f2128db196c70b58ed202c78976bdc5c6c07f7c8bfc355a77d6ef60d55"
+    },
+    "Vendor/WhatCableCore/Support/TestKitUploadEncoding.swift": {
+      "source": "upstream",
+      "sha256": "d1739fba135cf7dc66802a63a01bef175570b5d6d2bb09fb6e0fbd8e874fdbe1"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/ActiveTunnelPresentation.swift": {
+      "source": "upstream",
+      "sha256": "be0ca84d779b373b4817d2bf5175a40a26277f8cb4e9e6fb4222c65c12a7b90c"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/CIOCableCapability.swift": {
+      "source": "upstream",
+      "sha256": "c041a661a569713c4f438d5ec7e2bf54c50a58d399bca119639b73300b5c6bac"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/HostToHostLink.swift": {
+      "source": "upstream",
+      "sha256": "9cffcab473605bc2b12843405e596d73083ceb508e94995b39ee06e7661a8c66"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/IOThunderboltLabels.swift": {
+      "source": "upstream",
+      "sha256": "c21038d4809e096aaf1debcab554a90274fe70303216668521e71d0efe21be97"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/IOThunderboltLink.swift": {
+      "source": "upstream",
+      "sha256": "6d076240693651d05d81e61507ce3288c99b3135af154fc9967d31cc65bd62a3"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/TRMTransport.swift": {
+      "source": "upstream",
+      "sha256": "e0df38f813ab684ebebd64ec32649813b13744bff409f9307f6cf831e008c4d1"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/TunnelPath.swift": {
+      "source": "adapted",
+      "sha256": "b3459481d3ce05c3e517a243081d6d2b7d0971f9d40e043616cd13f54b5e5cf1",
+      "originalSha256": "49105dfaada35e600b173e80224586c7434967f25172e165b069d1556a652a1f"
+    },
+    "Vendor/WhatCableCore/Thunderbolt/USBPortMapEntry.swift": {
+      "source": "upstream",
+      "sha256": "da4fd0b8ea17ca4213f06d6046191d77f423e956b76fa4cde8ed43629a01287c"
+    },
+    "Vendor/WhatCableCore/USB/BillboardCapability.swift": {
+      "source": "upstream",
+      "sha256": "a3b11364d48a1e9811b029e3a0d8b5d14d9f6dc55737612d46481570dad6ba68"
+    },
+    "Vendor/WhatCableCore/USB/DataLinkDiagnostic.swift": {
+      "source": "upstream",
+      "sha256": "2344d2dea717b3fdc8dcf39ebc192c3279b020c1bec847589b7654d870bb5e7a"
+    },
+    "Vendor/WhatCableCore/USB/USB3SpeedCorroboration.swift": {
+      "source": "upstream",
+      "sha256": "8650a0435d7c37ee2a1e4f4e6c0e720a813e9067edf4e77ee3c5cc0fc78572f6"
+    },
+    "Vendor/WhatCableCore/USB/USB3Transport.swift": {
+      "source": "upstream",
+      "sha256": "0ad12818c835f2ecb30403a70600025ab4b4078fc2472d1ec6055f7d3941162c"
+    },
+    "Vendor/WhatCableCore/USB/USBDevice.swift": {
+      "source": "adapted",
+      "sha256": "479fd81464698c2e7b3361435587b50edb8544c44f79c87bbc7f3ba8467293c4",
+      "originalSha256": "d786a59848caa5ac1947170a311bb738adf934bd47c47685a6e4fa6e5ad08a90"
+    },
+    "Vendor/WhatCableCore/WattLensResources.swift": {
+      "source": "WattLens / Apache-2.0",
+      "sha256": "8b23ad5f3464b444db1dfa4206cf54b5f6a7099a97c51e05c9af9b5cabbcc8d3"
+    },
+    "Vendor/WhatCableDarwinBackend/Debug/ThunderboltProbe.swift": {
+      "source": "upstream",
+      "sha256": "1ab6ca7c8e71cd887b774c7ded7a89af5d5fc75eb3d5e750a5326a8f0d9c635d"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/AppleSmartBatteryReader.swift": {
+      "source": "adapted",
+      "sha256": "d3fa0764e3f10307d606578e229213899bf923f17613e2dc764768cd52a6b810",
+      "originalSha256": "d10708a3b5f6c8adb2334ebe7c125ea577b3af12c84f9484593a3e38bb57518d"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/DarwinSnapshotProvider.swift": {
+      "source": "adapted",
+      "sha256": "3720bfadf61a91a76ad27e6aa1eea5f1763f08bacf3f6539c071e43fcc2f0ca1",
+      "originalSha256": "766b37bb83c4abc128ff424eb352a0f2595dea037446c220d14fb3be1519d8c6"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/DarwinSystemInfo.swift": {
+      "source": "upstream",
+      "sha256": "d1ff7c0ccc6433be7ba5f900dbdd19170a0616eb4473403789b298354e87bbbe"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/DisplayModeReader.swift": {
+      "source": "upstream",
+      "sha256": "130d71c8c4c1615a3d74fcb91efacfaff7228b6c91aeddb11372ab4c03d7bca8"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/DisplayTimingReader.swift": {
+      "source": "upstream",
+      "sha256": "4ed3654582e3fb924955a5b486016dc883a42e99aaf642b702bd70ce58d3c54d"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/HPMPortUUIDMap.swift": {
+      "source": "upstream",
+      "sha256": "23da9d7fac868d0a5ddf9a36c3935ad245455684141f8a4029e80e42f3b2696b"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/SMCPowerReader.swift": {
+      "source": "upstream",
+      "sha256": "3773d6ab62046eb4537999d67b62d57158a4365d7776f8fb22730775d9c4c1b2"
+    },
+    "Vendor/WhatCableDarwinBackend/Reading/SystemPower.swift": {
+      "source": "upstream",
+      "sha256": "c0c234f0481a2511df65126ab6553cf5a37f16508ee337aa71dc6fc4d86209d8"
+    },
+    "Vendor/WhatCableDarwinBackend/Services/PowerService.swift": {
+      "source": "adapted",
+      "sha256": "d625811456b96edc8928a1d9dea7ad5d1d16cc14579710eb2ad0a87ef7b9dc80",
+      "originalSha256": "ce9880245f7edad41c8628324a954262bae80feb904a8d9efa3c0b4254e04e07"
+    },
+    "Vendor/WhatCableDarwinBackend/Support/IOKitHelpers.swift": {
+      "source": "upstream",
+      "sha256": "23fab43bd2027b670fd4fe7f7e5a204b8db1da443b1b42b714c956303e8f083d"
+    },
+    "Vendor/WhatCableDarwinBackend/Support/RegressionAccumulator.swift": {
+      "source": "upstream",
+      "sha256": "c64842ceac00c16f88c7a4fc99acbf29fa9e25273b05821aef18abf7286c0b40"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/AppleHPMInterfaceWatcher.swift": {
+      "source": "upstream",
+      "sha256": "79f52ae664b19f56cf3e6e88256a32ecb0508a863860c404173ddf84f1f54220"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/AppleTypeCPhyWatcher.swift": {
+      "source": "upstream",
+      "sha256": "12536fa0a333c2ff63c0c1f8ed25a28c9b99e858b1fbeabf7e8a14b76688e3e3"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/AppleUVDMWatcher.swift": {
+      "source": "upstream",
+      "sha256": "8651f3a0602e59859fd85ea2df5e9e8460182d45814c883806b8d5d831a25576"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/BillboardDescriptorReader.swift": {
+      "source": "upstream",
+      "sha256": "fcb769b7561647e6a703a14d097bdf0e6ea76d5245366c9c8b3ae4a84767671d"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/DisplayPortTransportWatcher.swift": {
+      "source": "upstream",
+      "sha256": "5f4af51b0f943c8c03422975b3c157ff1b3e88b8217064d87e327a94ffca90cc"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/HPMPortControllerClasses.swift": {
+      "source": "upstream",
+      "sha256": "31bb8b89562376b4c0f2a90b6fb2dd585843ca7643eb717d8594d3d470435f7a"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/HubRead.swift": {
+      "source": "adapted",
+      "sha256": "c917b93631313f4ca8f6ddd177715aff535241e3493d116b77d198cf06610888",
+      "originalSha256": "3220da531161152e7afccdf8178742c5c0c40d0b603a739717e4ab905e6ec70c"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/IOThunderboltSwitchWatcher.swift": {
+      "source": "upstream",
+      "sha256": "8293e7ffc5e044990712c9b8389582d6bcd32927001a1514557c3ddec00bf2ca"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/LiquidDetectionWatcher.swift": {
+      "source": "adapted",
+      "sha256": "888fad26dcb0ea4572cc9c25612d836ac1696cca872bab697d4fc4fb2a8f6fa6",
+      "originalSha256": "e1b2b9c6ffc46a5a4177e6072c76484d77af6d3b29b289314de4609125664f30"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/PortConnectionSessionTracker.swift": {
+      "source": "upstream",
+      "sha256": "5b8748d78d2f78e074afcacbd03af53faa99db24ce528c0c227116d56da78607"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/PortDiagnosticsWatcher.swift": {
+      "source": "adapted",
+      "sha256": "d5c0e3e8f2d05d384668eae8aeee9f5efd9aca8269f86167fc4e4ea495180cc8",
+      "originalSha256": "a43fe04bb4b4680cb43fb906d470b3c822e5bf2084bcbbec715cfeb23a8bcd80"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/PowerSourceWatcher.swift": {
+      "source": "upstream",
+      "sha256": "30f11e052a4cfb01c0c038fbf484e20e4f108735deadb930934bf123a0372748"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/RegistryRootNaming.swift": {
+      "source": "upstream",
+      "sha256": "b3c28cb2739fd1d7e8346a9d43c6b45491bd939c00c9f0f5ec9f29c1436a82af"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/TRMTransportWatcher.swift": {
+      "source": "upstream",
+      "sha256": "98899319b58ffe0c94da0ae742beec6e12170aa96ae7bf8927572c2b3ba66938"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/USB3TransportWatcher.swift": {
+      "source": "upstream",
+      "sha256": "ca8e2ef16d47b19386ca604e43077f2e98e4fe0839d7681911f89f9195e396bd"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/USBPDSOPWatcher.swift": {
+      "source": "upstream",
+      "sha256": "04751ad98d24658d696a8451ae88708859a85b50cc426bfb7ea20fd60f4e39e4"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/USBWatcher.swift": {
+      "source": "upstream",
+      "sha256": "14b31003c372b98cf0e30b631c77ab88beba98fc0f5eb62a03d4394cd42f944e"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/VDMIdentityWatcher.swift": {
+      "source": "upstream",
+      "sha256": "eff1fab5700b090d58769e0923489c126c60729f921d68985ed462c6cbb741c0"
+    },
+    "Vendor/WhatCableDarwinBackend/Watchers/WatcherHub.swift": {
+      "source": "upstream",
+      "sha256": "0851f32d966e8879fac2e354fb2c39df1e0740c8110c6c7f77b598cf8a9d1dd6"
+    }
+  }
+}

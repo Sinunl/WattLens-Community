@@ -1,0 +1,28 @@
+name: Community
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Verify licenses, data and source
+        run: |
+          python3 Tools/audit.py
+          python3 Tests/AuditChecks.py
+      - name: Build with local ad hoc signing
+        run: ./build.command
+      - name: Inspect signed app
+        run: python3 Tools/audit.py --app "build/WattLens Community.app"
+      - name: Replay synthetic history
+        run: zsh Tools/replay.zsh
