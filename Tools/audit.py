@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline release checks. Detect drift and accidental inclusion, not legal clearance."""
+"""Check the source tree and packaged app against the reviewed file lists."""
 import argparse
 import hashlib
 import json
@@ -21,7 +21,7 @@ FORBIDDEN = re.compile(
 )
 DATA = re.compile(r"\.(?:db|sqlite3?|csv|log|bak|pem|p8|key|p12|pfx|crt|mobileprovision|priv|env|dmg|zip|bundle|wattlens)(?:$|[-.])", re.I)
 SOURCE_TYPES = set(".c .h .m .swift .command .zsh .py .plist .entitlements .strings .stringsdict .md .yml .yaml .json .txt .tsv".split())
-SPECIAL = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", "Vendor/LICENSE"}
+SPECIAL = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", ".mailmap", "Vendor/LICENSE"}
 NOTICE_FILES = {"LICENSE","NOTICE","THIRD_PARTY_NOTICES.md","Vendor/LICENSE","Vendor/THIRD_PARTY_NOTICES.md",
                 "LICENSES/Sparkle-2.11.0.txt","LICENSES/edid-decode-MIT.txt","LICENSES/USB-IDs-BSD-3-Clause.txt"}
 
