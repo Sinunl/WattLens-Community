@@ -1,8 +1,10 @@
 # WattLens Community
 
+[![Community CI](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml/badge.svg?branch=main)](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml)
+
 [简体中文](README.md) · [Licenses](THIRD_PARTY_NOTICES.md) · [Dependency review](docs/DEPENDENCIES.md) · [Contributing](CONTRIBUTING.md)
 
-WattLens is a local Mac monitor for macOS 13 and later. This source candidate is 4.0.0, build 25. The default app requires no account, internet connection or administrator rights for monitoring. It uses its own preferences and history directory.
+WattLens is a local Mac monitor for macOS 13 and later. The current source release is 4.0.0 RC1, build 25. The default app requires no account, internet connection or administrator rights for monitoring. It uses its own preferences and history directory.
 
 - Read battery charge and discharge, DC input, system load and USB-C negotiation. A positive battery value means charging. The default sampling target is two seconds. Hardware can refresh more slowly.
 - Explore thermal sensors, fan speed, memory, network traffic, disk space, SMART data and per-process activity. Availability varies by Mac. Desktop Macs do not require a battery.

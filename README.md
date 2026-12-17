@@ -1,8 +1,10 @@
 # WattLens Community
 
+[![Community CI](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml/badge.svg?branch=main)](https://github.com/Sinunl/WattLens-Community/actions/workflows/community.yml)
+
 [English](README.en.md) · [读数含义](docs/MEASUREMENTS.md) · [隐私](PRIVACY.md) · [来源与许可](docs/DEPENDENCIES.md) · [参与贡献](CONTRIBUTING.md)
 
-**4.0.0 社区版候选构建 25**，面向 macOS 13 及以上版本。WattLens 在本机读取 Mac 的电源、温度、磁盘、网络和接口状态。打开菜单栏面板即可自选常用读数，在主窗口追溯一次充电、发热或写盘高峰。日常监测无需管理员权限、账号或联网。
+**4.0.0 RC1 · 社区版构建 25**，面向 macOS 13 及以上版本。WattLens 在本机读取 Mac 的电源、温度、磁盘、网络和接口状态。打开菜单栏面板即可自选常用读数，在主窗口追溯一次充电、发热或写盘高峰。日常监测无需管理员权限、账号或联网。
 
 ## 可以看到什么
 
