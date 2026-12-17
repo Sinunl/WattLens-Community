@@ -41,8 +41,11 @@ codesign --force --sign "$signing" $signopts --entitlements Widget/Widget.entitl
 
 swift Tools/Icon.swift "$tmp/AppIcon.iconset"
 iconutil -c icns -o "$app/Contents/Resources/AppIcon.icns" "$tmp/AppIcon.iconset"
+# Pass the App Intents protocol list to the frontend directly. Xcode 26
+# does not recognize the Swift driver's newer -const-gather-protocols-list.
 swiftc $flags $libraries $updateflags -Osize -whole-module-optimization -module-name WattLens \
-    -const-gather-protocols-list Tools/Intents.json -emit-const-values-path "$tmp/intents.swiftconstvalues" \
+    -Xfrontend -const-gather-protocols-file -Xfrontend "$PWD/Tools/Intents.json" \
+    -emit-const-values-path "$tmp/intents.swiftconstvalues" \
     Sources/*.swift -o "$app/Contents/MacOS/WattLens"
 zsh Tools/intents.zsh "$tmp" "$app/Contents/Resources"
 ln -s ../MacOS/WattLens "$app/Contents/Helpers/wattlens"
