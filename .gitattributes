@@ -7,3 +7,4 @@ LICENSES/** -text
 NOTICE -text
 THIRD_PARTY_NOTICES.md -text
 docs/*.json linguist-generated
+docs/screenshots/*.webp binary

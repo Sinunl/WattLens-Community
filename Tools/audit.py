@@ -22,6 +22,7 @@ FORBIDDEN = re.compile(
 DATA = re.compile(r"\.(?:db|sqlite3?|csv|log|bak|pem|p8|key|p12|pfx|crt|mobileprovision|priv|env|dmg|zip|bundle|wattlens)(?:$|[-.])", re.I)
 SOURCE_TYPES = set(".c .h .m .swift .command .zsh .py .plist .entitlements .strings .stringsdict .md .yml .yaml .json .txt .tsv".split())
 SPECIAL = {"LICENSE", "NOTICE", ".gitignore", ".gitattributes", ".mailmap", "Vendor/LICENSE"}
+SCREENSHOT = re.compile(r"docs/screenshots/[a-z-]+-(zh|en)-(light|dark)\.webp")
 NOTICE_FILES = {"LICENSE","NOTICE","THIRD_PARTY_NOTICES.md","Vendor/LICENSE","Vendor/THIRD_PARTY_NOTICES.md",
                 "LICENSES/Sparkle-2.11.0.txt","LICENSES/edid-decode-MIT.txt","LICENSES/USB-IDs-BSD-3-Clause.txt"}
 
@@ -49,13 +50,30 @@ def walk(root, source=False):
             require(p.is_file() and not DATA.search(name) and not name.startswith(".env"), "unexpected file " + rel)
             raw = p.read_bytes()
             require(not FORBIDDEN.search(raw), "sensitive content in " + rel)
-            if source:
+            if source and SCREENSHOT.fullmatch(rel):
+                # The screenshot encoder emits one lossless image with no metadata.
+                size = int.from_bytes(raw[16:20], "little")
+                require(raw[:4] == b"RIFF" and raw[8:16] == b"WEBPVP8L" and raw[20:21] == b"\x2f"
+                        and int.from_bytes(raw[4:8], "little") == len(raw)-8
+                        and 20 + size + size % 2 == len(raw) < 2_000_000, "invalid screenshot " + rel)
+            elif source:
                 require(rel in SPECIAL or p.suffix in SOURCE_TYPES, "unreviewed type " + rel)
                 require(len(raw) < 2_000_000 and b"\0" not in raw, "binary or oversized source " + rel)
                 raw.decode("utf-8")
                 if p.suffix == ".tsv":
                     require(rel == PREFIX+"community-vendors.tsv","unexpected table " + rel)
             yield rel
+
+def audit_screenshots(seen):
+    images = {p for p in seen if SCREENSHOT.fullmatch(p)}
+    reviewed = json.loads((ROOT/"docs/screenshots.lock.json").read_text())
+    require(images and images == set(reviewed), "screenshot inventory")
+    for path in images:
+        require(digest(ROOT/path) == reviewed[path], "screenshot changed " + path)
+    for name, language in [("README.md", "zh"), ("README.en.md", "en")]:
+        links = re.findall(r'\b(?:src|srcset)="(docs/screenshots/[^"]+)"', (ROOT/name).read_text())
+        expected = {p for p in images if SCREENSHOT.fullmatch(p).group(1) == language}
+        require(expected and sorted(links) == sorted(expected), name + " screenshot links")
 
 def audit_source():
     seen = set(walk(ROOT, True))
@@ -82,8 +100,9 @@ def audit_source():
     for key in ["CFBundleVersion","CFBundleShortVersionString"]:
         require(info[key]==ext[key],key)
     for name in ["README.md","README.en.md","SECURITY.md","CONTRIBUTING.md","PRIVACY.md","CHANGELOG.md",
-                 "docs/DEPENDENCIES.md","docs/RELEASING.md","docs/sbom.cdx.json","build.command"]:
+                 "docs/DEPENDENCIES.md","docs/RELEASING.md","docs/sbom.cdx.json","docs/screenshots.lock.json","build.command"]:
         require(name in seen,"missing " + name)
+    audit_screenshots(seen)
     bom = json.loads((ROOT/"docs/sbom.cdx.json").read_text())
     require(bom["metadata"]["component"]["version"]==info["CFBundleShortVersionString"],"SBOM version")
     items = {item["bom-ref"]:item for item in bom["components"]}

@@ -6,6 +6,15 @@
 
 **4.0.0 RC1 · 社区版构建 25**，面向 macOS 13 及以上版本。WattLens 在本机读取 Mac 的电源、温度、磁盘、网络和接口状态。打开菜单栏面板即可自选常用读数，在主窗口追溯一次充电、发热或写盘高峰。日常监测无需管理员权限、账号或联网。
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/overview-zh-dark.webp">
+    <img src="docs/screenshots/overview-zh-light.webp" width="100%" alt="WattLens 总览同时显示电池净功率、硬件温度、网络吞吐量和硬盘读写速度">
+  </picture>
+</p>
+
+<p align="center"><sub>截图使用示例数据 · <a href="#功能截图">功能截图</a> · <a href="#从源码构建">从源码构建</a></sub></p>
+
 ## 可以看到什么
 
 | 场景 | 功能与边界 |
@@ -15,6 +24,63 @@
 | 磁盘和网络 | 物理盘、APFS、可用的 SMART 指标、应用写入与网络速率。手动测速会联网并消耗流量。 |
 | 接口与体检 | 解析 USB-C、PD、外接显示器、线缆标记和供电能力，可做本地复测。厂商名来自社区名录，XID 来自设备自报。两者都不能证明原装或认证。 |
 | 历史和自动化 | 本地历史、报告、CSV、命令行、菜单栏、自定义小组件及四个快捷指令动作。桌面小组件受系统调度限制。 |
+
+## 功能截图
+
+<h3 align="center">从放电到充电</h3>
+
+<p align="center">接上电源，图中的短柱从橙色变成绿色。此时 Mac 从充电器取电 38.3 W，电池净功率为 +18.9 W。</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/power-zh-dark.webp">
+    <img src="docs/screenshots/power-zh-light.webp" width="100%" alt="电量 68%，下方的功率图显示插电前后的变化，右下角列出 USB-PD 供电档位">
+  </picture>
+</p>
+
+<h3 align="center">菜单栏和桌面卡片</h3>
+
+<p align="center">把电池净功率、CPU 温度和网速放进菜单栏，再用桌面卡片看最近的充放电变化。</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/widgets-zh-dark.webp">
+    <img src="docs/screenshots/widgets-zh-light.webp" width="100%" alt="左侧选择菜单栏读数和面板指标，右侧展示两种尺寸的桌面卡片">
+  </picture>
+</p>
+
+<h3 align="center">温度和风扇转速</h3>
+
+<p align="center">选择 CPU、GPU 或 SSD 查看温度变化。点一下曲线，就能固定那个时刻的读数。</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/thermal-zh-dark.webp">
+    <img src="docs/screenshots/thermal-zh-light.webp" width="100%" alt="CPU 性能区最近 15 分钟的温度曲线、两个风扇的转速和各测点读数">
+  </picture>
+</p>
+
+<h3 align="center">硬盘读写与健康</h3>
+
+<p align="center">查看实时读写速度，或对比同一块 SSD 的两次记录，看看这几天写了多少数据、有没有新增介质错误。</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/storage-zh-dark.webp">
+    <img src="docs/screenshots/storage-zh-light.webp" width="100%" alt="内置 SSD 的 APFS 可用空间、读写速度、跨日写入增量和 NVMe 健康记录">
+  </picture>
+</p>
+
+<h3 align="center">回看功耗变化</h3>
+
+<p align="center">按 7 天、30 天或一年回看整机功耗。蓝柱标出每个时段的高低值，紫线表示平均值。</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/history-zh-dark.webp">
+    <img src="docs/screenshots/history-zh-light.webp" width="100%" alt="整机功耗的长期趋势和同期用电量，未采样的时段留空">
+  </picture>
+</p>
 
 ## 从源码构建
 
